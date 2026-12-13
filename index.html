@@ -1016,6 +1016,21 @@
   @media (min-width: 901px) { nav, footer { padding-left: max(40px, calc((100% - var(--content-max)) / 2 + 40px)); padding-right: max(40px, calc((100% - var(--content-max)) / 2 + 40px)); } }
   @media (min-width: 901px) { .hero-text { max-width: 690px; } }
   @media (min-width: 901px) { .hero-bio { max-width: none; } }
+  /* v20: two featured papers side by side */
+  .featured-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: stretch; }
+  .feat-item { display: flex; flex-direction: column; }
+  .feat-item h3 { font-family: var(--cond); font-weight: 600; font-size: 1.7rem; line-height: 1.2; color: var(--navy); margin-bottom: .9rem; }
+  .feat-item p { font-size: 1.06rem; line-height: 1.6; color: var(--ink); margin-bottom: .8rem; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .feat-item .featured-meta { text-align: left; }
+  .feat-item .featured-meta a { color: var(--steel); }
+  .feat-item .featured-fig { margin-top: auto; padding: 22px 0 0; }
+  .feat-item .featured-fig img, .feat-item .eint-fig { display: block; width: 100%; height: auto; background: #fff0; }
+  .feat-item .featured-fig figcaption { margin-top: .6rem; }
+  @media (max-width: 900px) {
+    .featured-pair { grid-template-columns: 1fr; gap: 48px; }
+    .feat-item p { text-align: left; }
+    .feat-item h3 { font-size: 1.45rem; }
+  }
 </style>
 
 </head>
@@ -1077,16 +1092,25 @@
   </div>
   <div class="featured">
     <div class="featured-label">Featured research</div>
-    <div class="featured-grid">
-      <div class="featured-text">
+    <div class="featured-pair">
+      <article class="feat-item">
         <h3>Standing on AlphaGo&rsquo;s Shoulders: Breakthrough Events and the Ladder Effect in AI Innovation</h3>
-        <p>A single public breakthrough can redirect a whole field. Using synthetic control methods, I compare AI patenting after AlphaGo&rsquo;s 2016 victory with a counterfactual built from comparable technology fields. AI invention rose well above that path, and the strongest responses came from the subfields that produced the breakthrough, such as reinforcement learning and search and planning. The paper frames this as a ladder effect: a visible achievement resets how high a field believes it can climb.</p>
+        <p>A single public breakthrough can redirect a whole field. Using synthetic control methods, I compare AI patenting after AlphaGo&rsquo;s 2016 victory with a counterfactual built from comparable technology fields. AI invention rose well above that path for years. The largest gains came in subfields adjacent to the methods behind AlphaGo, while those methods themselves grew fastest from a small base. The paper frames this as a ladder effect: a visible achievement resets how high a field believes it can climb.</p>
         <p class="featured-meta"><em>Technological Forecasting and Social Change</em>, forthcoming</p>
-      </div>
-      <figure class="featured-fig"><svg class="iso-bg" aria-hidden="true"><defs><pattern id="isoFig" width="44" height="25.403" patternUnits="userSpaceOnUse"><g stroke="#357396" stroke-width=".7" fill="none"><line x1="0" y1="0" x2="0" y2="25.403"/><line x1="22" y1="0" x2="22" y2="25.403"/><line x1="0" y1="0" x2="44" y2="25.403"/><line x1="0" y1="25.403" x2="44" y2="0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#isoFig)"/></svg>
-        <img src="images/alphago-scm.png" alt="Monthly AI patent filings, 2010 to 2022: actual filings rise far above the synthetic counterfactual after AlphaGo in March 2016" loading="lazy">
+        <figure class="featured-fig"><svg class="iso-bg" aria-hidden="true"><defs><pattern id="isoFig" width="44" height="25.403" patternUnits="userSpaceOnUse"><g stroke="#357396" stroke-width=".7" fill="none"><line x1="0" y1="0" x2="0" y2="25.403"/><line x1="22" y1="0" x2="22" y2="25.403"/><line x1="0" y1="0" x2="44" y2="25.403"/><line x1="0" y1="25.403" x2="44" y2="0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#isoFig)"/></svg>
+          <img src="images/alphago-scm.png" alt="Monthly AI patent filings, 2010 to 2022: actual filings rise far above the synthetic counterfactual after AlphaGo in March 2016" loading="lazy">
         <figcaption>Monthly AI patent filings (solid) and the synthetic counterfactual built from other technology fields (dashed). The red line marks AlphaGo&rsquo;s victory in March 2016.</figcaption>
-      </figure>
+        </figure>
+      </article>
+      <article class="feat-item">
+        <h3>Strategic Technology Adoption and the Productivity Paradox</h3>
+        <p>Why can a technology transform the firms that adopt it and still barely move aggregate productivity? In a game-theoretic model of adoption under competitive pressure, firms that can absorb the technology adopt, while the rest rationally wait or adopt at a loss when rivals force their hand. The productivity paradox then appears as a composition effect, and workforce aging widens the conditions under which it persists.</p>
+        <p class="featured-meta"><em>Economics of Innovation and New Technology</em>, 2026 &middot; <a href="https://doi.org/10.1080/10438599.2026.2683862" target="_blank" rel="noopener">DOI</a></p>
+        <figure class="featured-fig"><svg class="iso-bg" aria-hidden="true"><defs><pattern id="isoFig2" width="44" height="25.403" patternUnits="userSpaceOnUse"><g stroke="#357396" stroke-width=".7" fill="none"><line x1="0" y1="0" x2="0" y2="25.403"/><line x1="22" y1="0" x2="22" y2="25.403"/><line x1="0" y1="0" x2="44" y2="25.403"/><line x1="0" y1="25.403" x2="44" y2="0"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#isoFig2)"/></svg>
+          <svg class="eint-fig" viewBox="0 0 640 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equilibrium regions: the zone where only high-capability firms adopt widens as the workforce ages"><style>.ef-ax{stroke:#22364C;stroke-width:1.2;fill:none}.ef-t{font-family:var(--cond);font-weight:500;font-size:15px;fill:#4A5A6B}.ef-l{font-family:var(--cond);font-weight:600;font-size:18px}.ef-s{font-family:var(--cond);font-weight:500;font-size:15px}</style><rect x="72" y="18" width="540" height="160" fill="#F3F6FA"/><polygon points="72.0,178.0 72.0,18.0 180.0,18.0 180.0,18.0 185.4,25.6 190.8,32.5 196.2,38.9 201.6,44.7 207.0,50.0 212.4,54.9 217.8,59.5 223.2,63.7 228.6,67.7 234.0,71.3 239.4,74.8 244.8,78.0 250.2,81.0 255.6,83.9 261.0,86.6 266.4,89.1 271.8,91.5 277.2,93.8 282.6,95.9 288.0,98.0 293.4,100.0 298.8,101.8 304.2,103.6 309.6,105.3 315.0,106.9 320.4,108.4 325.8,109.9 331.2,111.3 336.6,112.7 342.0,114.0 347.4,115.3 352.8,116.5 358.2,117.6 363.6,118.7 369.0,119.8 374.4,120.9 379.8,121.9 385.2,122.8 390.6,123.8 396.0,124.7 401.4,125.5 406.8,126.4 412.2,127.2 417.6,128.0 423.0,128.8 428.4,129.5 433.8,130.2 439.2,130.9 444.6,131.6 450.0,132.3 455.4,132.9 460.8,133.6 466.2,134.2 471.6,134.8 477.0,135.3 482.4,135.9 487.8,136.4 493.2,137.0 498.6,137.5 504.0,138.0 509.4,138.5 514.8,139.0 520.2,139.4 525.6,139.9 531.0,140.4 536.4,140.8 541.8,141.2 547.2,141.6 552.6,142.0 558.0,142.4 563.4,142.8 568.8,143.2 574.2,143.6 579.6,144.0 585.0,144.3 590.4,144.7 595.8,145.0 601.2,145.3 606.6,145.7 612.0,146.0 612.0,178.0" fill="#357396" fill-opacity=".16"/><polygon points="180.0,18.0 234.0,18.0 234.0,18.0 238.7,22.5 243.4,26.8 248.2,30.9 252.9,34.7 257.6,38.4 262.4,41.8 267.1,45.1 271.8,48.3 276.5,51.3 281.2,54.1 286.0,56.9 290.7,59.5 295.4,62.0 300.1,64.4 304.9,66.7 309.6,68.9 314.3,71.0 319.1,73.1 323.8,75.1 328.5,76.9 333.2,78.8 337.9,80.5 342.7,82.2 347.4,83.9 352.1,85.5 356.8,87.0 361.6,88.5 366.3,89.9 371.0,91.3 375.8,92.7 380.5,94.0 385.2,95.2 389.9,96.5 394.6,97.7 399.4,98.8 404.1,100.0 408.8,101.0 413.5,102.1 418.3,103.1 423.0,104.2 427.7,105.1 432.4,106.1 437.2,107.0 441.9,107.9 446.6,108.8 451.3,109.7 456.1,110.5 460.8,111.3 465.5,112.1 470.2,112.9 475.0,113.7 479.7,114.4 484.4,115.2 489.1,115.9 493.9,116.6 498.6,117.2 503.3,117.9 508.0,118.6 512.8,119.2 517.5,119.8 522.2,120.4 527.0,121.0 531.7,121.6 536.4,122.2 541.1,122.7 545.8,123.3 550.6,123.8 555.3,124.4 560.0,124.9 564.8,125.4 569.5,125.9 574.2,126.4 578.9,126.9 583.6,127.3 588.4,127.8 593.1,128.3 597.8,128.7 602.5,129.1 607.3,129.6 612.0,130.0 612.0,146.0 612.0,146.0 606.6,145.7 601.2,145.3 595.8,145.0 590.4,144.7 585.0,144.3 579.6,144.0 574.2,143.6 568.8,143.2 563.4,142.8 558.0,142.4 552.6,142.0 547.2,141.6 541.8,141.2 536.4,140.8 531.0,140.4 525.6,139.9 520.2,139.4 514.8,139.0 509.4,138.5 504.0,138.0 498.6,137.5 493.2,137.0 487.8,136.4 482.4,135.9 477.0,135.3 471.6,134.8 466.2,134.2 460.8,133.6 455.4,132.9 450.0,132.3 444.6,131.6 439.2,130.9 433.8,130.2 428.4,129.5 423.0,128.8 417.6,128.0 412.2,127.2 406.8,126.4 401.4,125.5 396.0,124.7 390.6,123.8 385.2,122.8 379.8,121.9 374.4,120.9 369.0,119.8 363.6,118.7 358.2,117.6 352.8,116.5 347.4,115.3 342.0,114.0 336.6,112.7 331.2,111.3 325.8,109.9 320.4,108.4 315.0,106.9 309.6,105.3 304.2,103.6 298.8,101.8 293.4,100.0 288.0,98.0 282.6,95.9 277.2,93.8 271.8,91.5 266.4,89.1 261.0,86.6 255.6,83.9 250.2,81.0 244.8,78.0 239.4,74.8 234.0,71.3 228.6,67.7 223.2,63.7 217.8,59.5 212.4,54.9 207.0,50.0 201.6,44.7 196.2,38.9 190.8,32.5 185.4,25.6 180.0,18.0" fill="#357396" fill-opacity=".32"/><polyline points="180.0,18.0 185.4,25.6 190.8,32.5 196.2,38.9 201.6,44.7 207.0,50.0 212.4,54.9 217.8,59.5 223.2,63.7 228.6,67.7 234.0,71.3 239.4,74.8 244.8,78.0 250.2,81.0 255.6,83.9 261.0,86.6 266.4,89.1 271.8,91.5 277.2,93.8 282.6,95.9 288.0,98.0 293.4,100.0 298.8,101.8 304.2,103.6 309.6,105.3 315.0,106.9 320.4,108.4 325.8,109.9 331.2,111.3 336.6,112.7 342.0,114.0 347.4,115.3 352.8,116.5 358.2,117.6 363.6,118.7 369.0,119.8 374.4,120.9 379.8,121.9 385.2,122.8 390.6,123.8 396.0,124.7 401.4,125.5 406.8,126.4 412.2,127.2 417.6,128.0 423.0,128.8 428.4,129.5 433.8,130.2 439.2,130.9 444.6,131.6 450.0,132.3 455.4,132.9 460.8,133.6 466.2,134.2 471.6,134.8 477.0,135.3 482.4,135.9 487.8,136.4 493.2,137.0 498.6,137.5 504.0,138.0 509.4,138.5 514.8,139.0 520.2,139.4 525.6,139.9 531.0,140.4 536.4,140.8 541.8,141.2 547.2,141.6 552.6,142.0 558.0,142.4 563.4,142.8 568.8,143.2 574.2,143.6 579.6,144.0 585.0,144.3 590.4,144.7 595.8,145.0 601.2,145.3 606.6,145.7 612.0,146.0" fill="none" stroke="#172D46" stroke-width="1.8"/><polyline points="234.0,18.0 238.7,22.5 243.4,26.8 248.2,30.9 252.9,34.7 257.6,38.4 262.4,41.8 267.1,45.1 271.8,48.3 276.5,51.3 281.2,54.1 286.0,56.9 290.7,59.5 295.4,62.0 300.1,64.4 304.9,66.7 309.6,68.9 314.3,71.0 319.1,73.1 323.8,75.1 328.5,76.9 333.2,78.8 337.9,80.5 342.7,82.2 347.4,83.9 352.1,85.5 356.8,87.0 361.6,88.5 366.3,89.9 371.0,91.3 375.8,92.7 380.5,94.0 385.2,95.2 389.9,96.5 394.6,97.7 399.4,98.8 404.1,100.0 408.8,101.0 413.5,102.1 418.3,103.1 423.0,104.2 427.7,105.1 432.4,106.1 437.2,107.0 441.9,107.9 446.6,108.8 451.3,109.7 456.1,110.5 460.8,111.3 465.5,112.1 470.2,112.9 475.0,113.7 479.7,114.4 484.4,115.2 489.1,115.9 493.9,116.6 498.6,117.2 503.3,117.9 508.0,118.6 512.8,119.2 517.5,119.8 522.2,120.4 527.0,121.0 531.7,121.6 536.4,122.2 541.1,122.7 545.8,123.3 550.6,123.8 555.3,124.4 560.0,124.9 564.8,125.4 569.5,125.9 574.2,126.4 578.9,126.9 583.6,127.3 588.4,127.8 593.1,128.3 597.8,128.7 602.5,129.1 607.3,129.6 612.0,130.0" fill="none" stroke="#357396" stroke-width="1.8" stroke-dasharray="6 4"/><path class="ef-ax" d="M72,12 L72,178 L618,178"/><line x1="72" y1="178" x2="72" y2="183" stroke="#22364C"/><text class="ef-t" x="72" y="199" text-anchor="middle">0</text><line x1="67" y1="178" x2="72" y2="178" stroke="#22364C"/><text class="ef-t" x="63" y="183" text-anchor="end">0</text><line x1="342.0" y1="178" x2="342.0" y2="183" stroke="#22364C"/><text class="ef-t" x="342.0" y="199" text-anchor="middle">0.5</text><line x1="67" y1="98.0" x2="72" y2="98.0" stroke="#22364C"/><text class="ef-t" x="63" y="103.0" text-anchor="end">0.5</text><line x1="612" y1="178" x2="612" y2="183" stroke="#22364C"/><text class="ef-t" x="612" y="199" text-anchor="middle">1</text><line x1="67" y1="18" x2="72" y2="18" stroke="#22364C"/><text class="ef-t" x="63" y="23" text-anchor="end">1</text><text class="ef-t" x="342.0" y="212" text-anchor="middle">Share of high-capability firms (λ)</text><text class="ef-t" transform="translate(18,98.0) rotate(-90)" text-anchor="middle">Competitive pressure (δ)</text><text class="ef-l" x="104.4" y="165.2" fill="#172D46">Paradox zone: only high-capability firms adopt</text><text class="ef-l" x="595.8" y="40.400000000000006" text-anchor="end" fill="#22364C">Full adoption can be sustained</text><line x1="288.0" y1="106.0" x2="371.70000000000005" y2="82.0" stroke="#357396" stroke-width="1.4" marker-end="url(#efArr)"/><defs><marker id="efArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#357396"/></marker></defs><text class="ef-s" x="382.5" y="78.8" fill="#357396">Workforce aging widens the zone</text></svg>
+          <figcaption>Shaded: conditions under which only high-capability firms adopt, so aggregate productivity barely moves. An older workforce raises the threshold and widens the zone.</figcaption>
+        </figure>
+      </article>
     </div>
   </div>
 </section>
@@ -1119,10 +1143,45 @@
     <div class="pub-group-label">Selected Publications</div>
     <div class="section-note">Recent work, 2024 onward. The <a href="#publications" style="color:var(--teal);">full list</a> and my <a href="CV_JaepilHan.pdf" target="_blank" rel="noopener" style="color:var(--teal);">CV</a> cover everything else.</div>
       <div class="pub-item">
+        <div class="pub-year">2027</div>
+        <div class="pub-content">
+          <div class="pub-title">The Ordinary Local Shared Tax, Fiscal Shortfalls, and Local Employment</div>
+          <div class="pub-meta">With Hyeyoon Jung &middot; <em>Economic Analysis</em> (Bank of Korea) &middot; forthcoming &middot; in Korean</div>
+          <details class="abs">
+            <summary>Abstract</summary>
+            <div class="abs-body">Korea&rsquo;s ordinary local shared tax fills each municipality&rsquo;s fiscal shortfall at a common rate, so municipalities with larger shortfalls are left with larger unmet fiscal need after allocation. Using a 2017&ndash;2023 panel of 152 cities and counties and shift-share instruments, this paper examines how fiscal shortfalls under this proportional structure affect local employment. Employment declines significantly in municipalities where the fiscal shortfall, and with it unmet fiscal need, grows, and this relationship holds across alternative instruments and controls for differential trends. Even after controlling for population, unmet fiscal need is larger in municipalities with a wider physical scope of administrative responsibility and their relative positions remain persistent, while the accounting identity implies that changes in own-source revenue translate into larger proportional changes in unmet fiscal need in municipalities with greater fiscal capacity. These findings suggest that the current proportional allocation may not fully absorb cross-sectional differences in absolute fiscal shortfalls or their year-to-year variation.</div>
+          </details>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-content">
+          <div class="pub-title"><a href="https://www.kiet.re.kr/research/acdmAllList?gubun=All" target="_blank" rel="noopener">Electricity Market Regulation and Renewable Energy Transition: Evidence from the OECD PMR Electricity Questionnaire</a></div>
+          <div class="pub-meta"><em>Journal of Industrial Economics &amp; Trade</em> &middot; forthcoming &middot; in Korean</div>
+          <div class="pub-badges"><span class="badge badge-kci">KCI</span></div>
+          <details class="abs">
+            <summary>Abstract</summary>
+            <div class="abs-body">Renewable energy deployment for decarbonization varies across countries, and the regulatory structure of electricity markets may play a role in this variation. Using individual items from the OECD PMR electricity questionnaire, this study analyzes which regulatory dimensions are associated with the renewable energy transition across a panel of 53 countries. Applying Factor-Augmented Bayesian Model Averaging (FA-BMA), which combines principal component analysis with Bayesian model averaging, we find that among four regulatory dimensions, only government ownership and control is systematically associated with the renewable energy transition, and this relationship is not captured by the OECD's conventional aggregate indicator. Korea has seen no change in this dimension for 15 years and ranks lowest among OECD countries in its renewable share, suggesting that regulatory reform, not just changes in policy instruments, is essential for accelerating the energy transition.</div>
+          </details>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div class="pub-content">
+          <div class="pub-title">Standing on AlphaGo&rsquo;s Shoulders: Breakthrough Events and the Ladder Effect in AI Innovation</div>
+          <div class="pub-meta"><em>Technological Forecasting and Social Change</em> &middot; forthcoming</div>
+          <div class="pub-badges"><span class="badge badge-ssci">SSCI</span></div>
+          <details class="abs">
+            <summary>Abstract</summary>
+            <div class="abs-body">When do breakthrough demonstrations catalyze sustained innovation? Conventional models treat technological progress as gradual accumulation, but a pivotal event may reconfigure the landscape by resolving uncertainty about what is feasible. We exploit AlphaGo&rsquo;s March 2016 victory as a natural experiment, applying synthetic control methods to US AI patent filings with 29 control technologies. AI patenting rose by 1,662 patents per month relative to its counterfactual, an effect that persisted for years. We interpret it through the height relativity effect: a credible demonstration lowers the perceived difficulty of problems beyond its own domain, redirecting attention, drawing in new actors, and producing new capabilities. The evidence follows this sequence. The largest absolute gains occurred in method-adjacent subfields rather than in the methods AlphaGo was built from, which grew rapidly from a small base; new patent assignees entered AI at 2.6 times the previous rate while entry declined in the median comparable technology; and the technical vocabulary of AI patents expanded, with hundreds of term combinations that had no precedent. Grant-date counts show a corresponding increase with the expected examination lag. The findings challenge innovation-exhaustion views and imply that feasibility shocks address a barrier that R&amp;D subsidies do not.</div>
+          </details>
+        </div>
+      </div>
+      <div class="pub-item">
         <div class="pub-year">2026</div>
         <div class="pub-content">
           <div class="pub-title"><a href="https://doi.org/10.1080/10438599.2026.2683862" target="_blank" rel="noopener">Strategic Technology Adoption and the Productivity Paradox</a></div>
-          <div class="pub-meta"><em>Economics of Innovation and New Technology</em> &middot; forthcoming</div>
+          <div class="pub-meta"><em>Economics of Innovation and New Technology</em> &middot; published online June 2026</div>
           <div class="pub-badges"><span class="badge badge-ssci">SSCI</span></div>
           <details class="abs">
             <summary>Abstract</summary>
@@ -1151,18 +1210,6 @@
           <details class="abs">
             <summary>Abstract</summary>
             <div class="abs-body">This study examines how digital transformation (DX) orientation affects firm performance in Korean listed manufacturing firms, with attention to heterogeneous effects across profitability levels. We construct two text-based indices, DX Intensity and DX Diversity, via three-stage text mining on annual reports of 1,897 firms from DART (2016&ndash;2024). Applying the Correlated Random Effects (CRE) model to 1,507 firms and 8,135 firm-year observations (2019&ndash;2024), we separate between-firm selection from within-firm effects. The within-firm effect of DX Intensity is insignificant; the negative association in standard models reflects selection bias, as less profitable firms mention DX more actively. The key finding is that increasing DX Diversity significantly lowers ROA for low-profitability firms (&minus;0.646), driven by advanced manufacturing (&minus;0.792), suggesting that increasing DX diversity in resource-constrained firms is significantly associated with lower ROA. This effect is negligible for medium- and high-profitability firms, calling for differentiated DX policies based on firms' financial readiness.</div>
-          </details>
-        </div>
-      </div>
-      <div class="pub-item">
-        <div class="pub-year">2026</div>
-        <div class="pub-content">
-          <div class="pub-title"><a href="https://www.kiet.re.kr/research/acdmAllList?gubun=All" target="_blank" rel="noopener">Electricity Market Regulation and Renewable Energy Transition: Evidence from the OECD PMR Electricity Questionnaire</a></div>
-          <div class="pub-meta"><em>Journal of Industrial Economics &amp; Trade</em> &middot; forthcoming &middot; in Korean</div>
-          <div class="pub-badges"><span class="badge badge-kci">KCI</span></div>
-          <details class="abs">
-            <summary>Abstract</summary>
-            <div class="abs-body">Renewable energy deployment for decarbonization varies across countries, and the regulatory structure of electricity markets may play a role in this variation. Using individual items from the OECD PMR electricity questionnaire, this study analyzes which regulatory dimensions are associated with the renewable energy transition across a panel of 53 countries. Applying Factor-Augmented Bayesian Model Averaging (FA-BMA), which combines principal component analysis with Bayesian model averaging, we find that among four regulatory dimensions, only government ownership and control is systematically associated with the renewable energy transition, and this relationship is not captured by the OECD's conventional aggregate indicator. Korea has seen no change in this dimension for 15 years and ranks lowest among OECD countries in its renewable share, suggesting that regulatory reform, not just changes in policy instruments, is essential for accelerating the energy transition.</div>
           </details>
         </div>
       </div>
@@ -1196,10 +1243,12 @@
 
   <div class="list-group">
     <div class="list-group-label">Peer-Reviewed Articles</div>
-      <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://doi.org/10.1080/10438599.2026.2683862" target="_blank" rel="noopener">Strategic Technology Adoption and the Productivity Paradox.</a> <em>Economics of Innovation and New Technology</em>, forthcoming.</div></div>
+      <div class="list-item"><div class="list-year">2027</div><div class="list-body"><span class="t">The Ordinary Local Shared Tax, Fiscal Shortfalls, and Local Employment.</span> With Hyeyoon Jung. <em>Economic Analysis</em> (Bank of Korea), forthcoming. [in Korean]</div></div>
+      <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://www.kiet.re.kr/research/acdmAllList?gubun=All" target="_blank" rel="noopener">Electricity Market Regulation and Renewable Energy Transition: Evidence from the OECD PMR Electricity Questionnaire.</a> <em>Journal of Industrial Economics &amp; Trade</em>, forthcoming. [in Korean]</div></div>
+      <div class="list-item"><div class="list-year">2026</div><div class="list-body"><span class="t">Standing on AlphaGo&rsquo;s Shoulders: Breakthrough Events and the Ladder Effect in AI Innovation.</span> <em>Technological Forecasting and Social Change</em>, forthcoming.</div></div>
+      <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://doi.org/10.1080/10438599.2026.2683862" target="_blank" rel="noopener">Strategic Technology Adoption and the Productivity Paradox.</a> <em>Economics of Innovation and New Technology</em>, published online June 2026. doi:10.1080/10438599.2026.2683862</div></div>
       <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://doi.org/10.23841/egsk.2026.29.2.231" target="_blank" rel="noopener">Spatial Vulnerability of Maternal-Child and Geriatric Healthcare in South Korea: A Composite Structure of Workforce, Infrastructure, and Catchment Accessibility.</a> <em>Journal of the Economic Geographical Society of Korea</em>, 29(2), 231&ndash;249. [in Korean]</div></div>
       <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://doi.org/10.35978/jktis.2026.6.29.3.537" target="_blank" rel="noopener">Heterogeneous Effects of the Intensity and Diversity of Digital Transformation Orientation on Manufacturing Firm Performance.</a> <em>Journal of Korea Technology Innovation Society</em>, 29(3), 537&ndash;565. [in Korean]</div></div>
-      <div class="list-item"><div class="list-year">2026</div><div class="list-body"><a class="t" href="https://www.kiet.re.kr/research/acdmAllList?gubun=All" target="_blank" rel="noopener">Electricity Market Regulation and Renewable Energy Transition: Evidence from the OECD PMR Electricity Questionnaire.</a> <em>Journal of Industrial Economics &amp; Trade</em>, forthcoming. [in Korean]</div></div>
       <div class="list-item"><div class="list-year">2024</div><div class="list-body"><a class="t" href="https://link.springer.com/article/10.1007/s11123-023-00718-8" target="_blank" rel="noopener">Estimation of Industry-level Productivity with Cross-sectional Dependence by Using Spatial Analysis.</a> With Robin C. Sickles. <em>Journal of Productivity Analysis</em>, 62, 29&ndash;52.</div></div>
       <div class="list-item"><div class="list-year">2023</div><div class="list-body"><a class="t" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11585996" target="_blank" rel="noopener">An Analysis of the Technological Regime by an Integrated Taxonomy of Region-Industry.</a> <em>Journal of the Economic Geographical Society of Korea</em>, 26(1), 1&ndash;22. [in Korean]</div></div>
       <div class="list-item"><div class="list-year">2022</div><div class="list-body"><a class="t" href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11250080" target="_blank" rel="noopener">A Study on Prioritization of Regional Development Strategies According to Industrial Varieties and Innovation Competency.</a> <em>Journal of the Economic Geographical Society of Korea</em>, 25(3), 357&ndash;379. [in Korean]</div></div>
