@@ -988,6 +988,12 @@
   @media (max-width: 720px) { .hero-bio { margin-bottom: .9rem; text-align: left; } .hero-bio + .hero-bio { margin-bottom: 1.8rem; } .hero-left .iso-bg { display: none; } }
   .hero-bio { line-height: 1.53; }
   @media (max-width: 720px) { .hero-bio { line-height: 1.4; } }
+  /* v15b: hero side padding no longer grows with the window */
+  @media (min-width: 901px) { .hero { padding-left: 0; padding-right: 0; box-sizing: border-box; } }
+  /* v16: abstracts use the full column, justified */
+  details.abs .abs-body { max-width: none; text-align: justify; -webkit-hyphens: auto; hyphens: auto; font-size: 1rem; line-height: 1.7; }
+  @media (max-width: 720px) { details.abs .abs-body { text-align: left; } }
+  .hero-left .iso-bg { -webkit-mask-image: radial-gradient(ellipse 85% 78% at 42% 48%, transparent 0%, transparent 62%, rgba(0,0,0,.7) 85%, #000 100%); mask-image: radial-gradient(ellipse 85% 78% at 42% 48%, transparent 0%, transparent 62%, rgba(0,0,0,.7) 85%, #000 100%); }
 </style>
 
 </head>
